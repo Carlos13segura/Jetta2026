@@ -1,0 +1,179 @@
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 80px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+            radial-gradient(circle at 70% 40%, rgba(0, 65, 133, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 20% 80%, rgba(197, 160, 89, 0.05) 0%, transparent 40%);
+        pointer-events: none;
+    }
+
+    .luxury-badge {
+        position: absolute;
+        top: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 30, 80, 0.05);
+        padding: 0.8rem 2rem;
+        border-radius: 40px;
+        border: 1px solid rgba(0, 30, 80, 0.1);
+        backdrop-filter: blur(10px);
+        z-index: 5;
+
+        .badge-text {
+            font-family: var(--font-subtitle);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+        }
+    }
+
+    .hero-content {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        z-index: 2;
+
+        .text-content {
+            flex: 1;
+            transition: all 0.2s ease-out;
+
+            .hero-title {
+                font-size: clamp(3.5rem, 8vw, 8rem);
+                line-height: 1.1;
+                margin-bottom: 0.5rem;
+                letter-spacing: -2px;
+            }
+
+            .hero-subtitle {
+                font-family: var(--font-subtitle);
+                font-size: clamp(1.5rem, 4vw, 4rem);
+                text-transform: uppercase;
+                letter-spacing: clamp(5px, 2vw, 15px);
+                color: var(--color-text-muted);
+                margin-bottom: 2rem;
+                opacity: 0.5;
+            }
+
+            .hero-description {
+                font-size: 1.4rem;
+                max-width: 600px;
+                color: var(--color-text-main);
+                line-height: 1.6;
+                opacity: 0.7;
+            }
+        }
+
+        .animation-container {
+            flex: 1.2;
+            position: relative;
+            transition: all 0.2s ease-out;
+
+            .car-glow {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 120%;
+                height: 120%;
+                background: radial-gradient(circle, rgba(0, 65, 133, 0.1) 0%, transparent 60%);
+                z-index: -1;
+                filter: blur(50px);
+            }
+        }
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        cursor: pointer;
+
+        .scroll-text {
+            font-family: var(--font-subtitle);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 0.7rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .scroll-bar {
+            width: 2px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 50%;
+                background: var(--color-primary);
+                animation: scroll-line 2s infinite cubic-bezier(0.19, 1, 0.22, 1);
+            }
+        }
+    }
+}
+
+@keyframes scroll-line {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-section {
+        min-height: auto;
+        padding: 120px 0 60px;
+
+        .hero-content {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 2rem;
+
+            .text-content {
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .animation-container {
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        .scroll-indicator {
+            display: none;
+        }
+    }
+}

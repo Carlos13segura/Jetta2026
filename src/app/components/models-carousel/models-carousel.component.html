@@ -1,0 +1,46 @@
+<section class="models-section">
+    <div class="container">
+        <div class="section-header fade-in-up">
+            <span class="subtitle">Familia Volkswagen</span>
+            <h2>Ingeniería que inspira</h2>
+        </div>
+
+        <div class="carousel-wrapper">
+            <button class="nav-btn prev" (click)="prev()"><i class="bi bi-chevron-left"></i></button>
+
+            <div class="carousel-scene">
+                <div class="model-item" *ngFor="let model of models; let i = index" [class.active]="i === activeModel"
+                    [class.prev]="i === (activeModel - 1 + models.length) % models.length"
+                    [class.next]="i === (activeModel + 1) % models.length">
+
+                    <div class="card-glass">
+                        <div class="status-pill">{{model.acceleration}}</div>
+                        <div class="image-box">
+                            <img [src]="model.image" [alt]="model.name">
+                            <div class="ground-shadow"></div>
+                        </div>
+
+                        <div class="content-box">
+                            <span class="type-label">{{model.type}}</span>
+                            <h3>{{model.name}}</h3>
+                            <p>{{model.description}}</p>
+
+                            <div class="card-footer">
+                                <button class="btn-premium sm">Configurar <i class="bi bi-gear"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="nav-btn next" (click)="next()"><i class="bi bi-chevron-right"></i></button>
+        </div>
+
+        <div class="carousel-indicators">
+            <div class="dot" *ngFor="let dot of models; let i = index" [class.active]="i === activeModel"
+                (click)="activeModel = i">
+                <span class="dot-inner"></span>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,31 @@
+<section class="hero-section" (click)="scrollToMain()">
+    <div class="luxury-badge fade-in-up">
+        <span class="badge-text">Edición Comfortline 2026</span>
+    </div>
+
+    <div class="container hero-content">
+        <div class="text-content fade-in-up" [ngStyle]="transformStyle">
+            <h1 class="hero-title">
+                Nuevo Jetta <span class="shimmer-text">2026</span>
+            </h1>
+            <h2 class="hero-subtitle">Elegancia Superior</h2>
+            <p class="hero-description">
+                Perfección en cada línea. El sedán que redefine el estándar de lujo y potencia alemana.
+                Siente el control total en tus manos.
+            </p>
+            <div class="hero-actions mt-4">
+                <button class="btn-premium">Descubre más <i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="animation-container fade-in-up" [ngStyle]="reverseTransformStyle">
+            <div class="car-glow"></div>
+            <ng-lottie [options]="options" width="100%" height="auto"></ng-lottie>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" (click)="scrollToMain()">
+        <span class="scroll-text">Explorar</span>
+        <div class="scroll-bar"></div>
+    </div>
+</section>

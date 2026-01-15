@@ -1,0 +1,48 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+    <div class="container navbar-content">
+        <a class="nav-brand" (click)="scrollToSection('hero')">
+            <div class="vw-logo">
+                <svg viewBox="-2 -2 104 104" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- High-Fidelity 2020 Volkswagen Brand Identity -->
+                    <circle cx="50" cy="50" r="48" />
+                    <path d="M30 15 L50 52 L70 15" />
+                    <path d="M15 48 L36 90 L50 60 L64 90 L85 48" />
+                </svg>
+            </div>
+            <span class="shimmer-text">JETTA</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="nav-links">
+            <li><a (click)="scrollToSection('specs')">Ingeniería</a></li>
+            <li><a (click)="scrollToSection('interior')">Confort</a></li>
+            <li><a (click)="scrollToSection('exterior')">Diseño</a></li>
+            <li><a (click)="scrollToSection('security')">Seguridad</a></li>
+            <li><a (click)="scrollToSection('models')">Modelos</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <button class="btn-premium sm">Configura tu VW</button>
+        </div>
+
+        <!-- Hamburger Icon -->
+        <button class="mobile-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" [class.open]="isMenuOpen">
+        <ul class="mobile-links">
+            <li><a (click)="scrollToSection('specs')">Ingeniería</a></li>
+            <li><a (click)="scrollToSection('interior')">Confort</a></li>
+            <li><a (click)="scrollToSection('exterior')">Diseño</a></li>
+            <li><a (click)="scrollToSection('security')">Seguridad</a></li>
+            <li><a (click)="scrollToSection('models')">Modelos</a></li>
+            <li class="mt-4"><button class="btn-premium w-100">Configura tu VW</button></li>
+        </ul>
+    </div>
+</nav>
